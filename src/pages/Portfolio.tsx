@@ -20,6 +20,7 @@ import flashyLogo from "@/assets/flashy-logo.jpg";
 import vntrLogo from "@/assets/vntr-logo.jpg";
 import entropyLogo from "@/assets/entropy-logo.jpg";
 import bullkinsLogo from "@/assets/bullkins-logo.png";
+import mooliLogo from "@/assets/mooli-logo.svg";
 
 const Portfolio = () => {
   const [searchParams] = useSearchParams();
@@ -170,6 +171,14 @@ const Portfolio = () => {
       website: "https://ton.dev",
       categories: ["web3"],
     },
+    {
+      id: 17,
+      name: "Mooli",
+      description: "Mooli helps you discover new opportunities for managing crypto assets. Customize and track all your crypto in one handy place with easy and secure portfolio management.",
+      logo: mooliLogo,
+      website: "https://mooli.app/#start",
+      categories: ["web3"],
+    },
   ];
 
   const getFilteredCompanies = () => {
@@ -285,7 +294,7 @@ const Portfolio = () => {
               <div className="text-primary-foreground/70 text-sm">First Investment</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary-foreground mb-2">16</div>
+              <div className="text-3xl font-bold text-primary-foreground mb-2">17</div>
               <div className="text-primary-foreground/70 text-sm">Portfolio Companies</div>
             </div>
             <div className="text-center">
