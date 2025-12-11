@@ -20,7 +20,7 @@ import flashyLogo from "@/assets/flashy-logo.jpg";
 import vntrLogo from "@/assets/vntr-logo.jpg";
 import entropyLogo from "@/assets/entropy-logo.jpg";
 import bullkinsLogo from "@/assets/bullkins-logo.png";
-import mooliLogo from "@/assets/mooli-logo.svg";
+import mooliLogo from "@/assets/mooli-logo.png";
 
 const Portfolio = () => {
   const [searchParams] = useSearchParams();
