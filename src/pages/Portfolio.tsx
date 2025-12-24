@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { getTranslation } from "@/i18n/translations";
 import antixLogo from "@/assets/antix-logo.jpg";
 import literoLogo from "@/assets/litero-logo.jpg";
 import lovonLogo from "@/assets/lovon-logo.jpg";
@@ -26,6 +28,8 @@ const Portfolio = () => {
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
   const [activeCategory, setActiveCategory] = useState(categoryParam || "all");
+  const { language } = useLanguage();
+  const t = getTranslation(language);
 
   useEffect(() => {
     if (categoryParam) {
@@ -34,11 +38,11 @@ const Portfolio = () => {
   }, [categoryParam]);
 
   const categories = [
-    { id: "all", label: "All Companies" },
-    { id: "ai", label: "AI" },
-    { id: "web3", label: "Web3" },
-    { id: "gaming", label: "Gaming" },
-    { id: "platforms", label: "Platforms" },
+    { id: "all", label: t.portfolio?.allCompanies || "All Companies" },
+    { id: "ai", label: t.portfolio?.ai || "AI" },
+    { id: "web3", label: t.portfolio?.web3 || "Web3" },
+    { id: "gaming", label: t.portfolio?.gaming || "Gaming" },
+    { id: "platforms", label: t.portfolio?.platforms || "Platforms" },
   ];
 
   // All portfolio companies with categories
@@ -46,7 +50,7 @@ const Portfolio = () => {
     {
       id: 1,
       name: "Antix",
-      description: "Antix creates hyper-realistic digital humans that bridge the gap between the real and virtual worlds.",
+      description: t.portfolio?.antixDesc || "Antix creates hyper-realistic digital humans that bridge the gap between the real and virtual worlds.",
       logo: antixLogo,
       website: "https://antix.in",
       categories: ["ai"],
@@ -54,7 +58,7 @@ const Portfolio = () => {
     {
       id: 2,
       name: "Flashy Finance",
-      description: "Flashy unlocks the power of Web3 by embedding a seamless decentralised financial layer across gaming, music, social and other apps.",
+      description: t.portfolio?.flashyDesc || "Flashy unlocks the power of Web3 by embedding a seamless decentralised financial layer across gaming, music, social and other apps.",
       logo: flashyLogo,
       website: "https://www.flashy.finance",
       categories: ["platforms"],
@@ -62,7 +66,7 @@ const Portfolio = () => {
     {
       id: 3,
       name: "VNTR",
-      description: "VNTR is a leading global community of accomplished investment peers who collaborate, share deal flows and co-invest alongside top global investors and funds.",
+      description: t.portfolio?.vntrDesc || "VNTR is a leading global community of accomplished investment peers who collaborate, share deal flows and co-invest alongside top global investors and funds.",
       logo: vntrLogo,
       website: "https://www.vntr.vc",
       categories: ["platforms"],
@@ -70,7 +74,7 @@ const Portfolio = () => {
     {
       id: 4,
       name: "Litero",
-      description: "AI copilot for college and university students that helps students at all stages of preparing written work.",
+      description: t.portfolio?.literoDesc || "AI copilot for college and university students that helps students at all stages of preparing written work.",
       logo: literoLogo,
       website: "https://litero.ai",
       categories: ["ai"],
@@ -78,7 +82,7 @@ const Portfolio = () => {
     {
       id: 5,
       name: "Lovon",
-      description: "A service for developing and strengthening romantic relationships, where interactive exercises and content are supplemented by an AI-based therapist.",
+      description: t.portfolio?.lovonDesc || "A service for developing and strengthening romantic relationships, where interactive exercises and content are supplemented by an AI-based therapist.",
       logo: lovonLogo,
       website: "https://lovon.app",
       categories: ["ai"],
@@ -86,7 +90,7 @@ const Portfolio = () => {
     {
       id: 6,
       name: "Bullkins",
-      description: "Your AI companions - an innovative AI-powered platform that creates engaging digital companions.",
+      description: t.portfolio?.bullkinsDesc || "Your AI companions - an innovative AI-powered platform that creates engaging digital companions.",
       logo: bullkinsLogo,
       website: "https://bullkins.com",
       categories: ["ai", "web3", "gaming"],
@@ -94,7 +98,7 @@ const Portfolio = () => {
     {
       id: 7,
       name: "Pruvendo",
-      description: "Pruvendo provides AI-powered cybersecurity solutions for the Web3 space that are based on a deductive formal verification technology stack.",
+      description: t.portfolio?.pruvendoDesc || "Pruvendo provides AI-powered cybersecurity solutions for the Web3 space that are based on a deductive formal verification technology stack.",
       logo: pruvendoLogo,
       website: "https://pruvendo.com",
       categories: ["ai", "web3"],
@@ -102,7 +106,7 @@ const Portfolio = () => {
     {
       id: 8,
       name: "Sensefier",
-      description: "Sensefier is an AI-powered trading and investment research platform that aggregates expert insights into clear, tradable stock ideas with concise justifications and strategy-aligned recommendations.",
+      description: t.portfolio?.sensefierDesc || "Sensefier is an AI-powered trading and investment research platform that aggregates expert insights into clear, tradable stock ideas with concise justifications and strategy-aligned recommendations.",
       logo: sensefierLogo,
       website: "https://sensefier.com",
       categories: ["ai"],
@@ -110,7 +114,7 @@ const Portfolio = () => {
     {
       id: 9,
       name: "EverX",
-      description: "EverX is a blockchain infrastructure provider and applications developer that has delivered multiple Web3 solutions.",
+      description: t.portfolio?.everxDesc || "EverX is a blockchain infrastructure provider and applications developer that has delivered multiple Web3 solutions.",
       logo: everxLogo,
       website: "https://everx.dev",
       categories: ["web3"],
@@ -118,7 +122,7 @@ const Portfolio = () => {
     {
       id: 10,
       name: "Entropy",
-      description: "Entropy is an on-chain identity and trust ecosystem that unifies decentralized identifiers, zero-knowledge attestations, and reputation for humans and AI agents to enable privacy-preserving, one-time KYC and interoperable authorization across Web3 and regulated businesses.",
+      description: t.portfolio?.entropyDesc || "Entropy is an on-chain identity and trust ecosystem that unifies decentralized identifiers, zero-knowledge attestations, and reputation for humans and AI agents to enable privacy-preserving, one-time KYC and interoperable authorization across Web3 and regulated businesses.",
       logo: entropyLogo,
       website: "https://entropy.international/",
       categories: ["web3"],
@@ -126,7 +130,7 @@ const Portfolio = () => {
     {
       id: 11,
       name: "Acki Nacki",
-      description: "Acki Nacki is a highly scalable, fully decentralized blockchain that achieves near-instant finality and massive throughput via a novel proof-of-stake protocol.",
+      description: t.portfolio?.ackinackiDesc || "Acki Nacki is a highly scalable, fully decentralized blockchain that achieves near-instant finality and massive throughput via a novel proof-of-stake protocol.",
       logo: ackinackiLogo,
       website: "https://www.ackinacki.com",
       categories: ["web3"],
@@ -134,7 +138,7 @@ const Portfolio = () => {
     {
       id: 12,
       name: "GOSH",
-      description: "GOSH is a decentralized blockchain platform focused on supply chain security and open source software development.",
+      description: t.portfolio?.goshDesc || "GOSH is a decentralized blockchain platform focused on supply chain security and open source software development.",
       logo: goshLogo,
       website: "https://gosh.sh",
       categories: ["web3"],
@@ -142,7 +146,7 @@ const Portfolio = () => {
     {
       id: 13,
       name: "TeraHash",
-      description: "TeraHash is a dual-token DeFi protocol and a game that transforms Bitcoin mining into an on-chain, yield-bearing asset class.",
+      description: t.portfolio?.terahashDesc || "TeraHash is a dual-token DeFi protocol and a game that transforms Bitcoin mining into an on-chain, yield-bearing asset class.",
       logo: terahashLogo,
       website: "https://terahash.xyz",
       categories: ["web3", "gaming"],
@@ -150,7 +154,7 @@ const Portfolio = () => {
     {
       id: 14,
       name: "Dig It",
-      description: "Dig It - a viral Web3 mobile tap game where players dig for Nuggets tokens that can be redeemed for real, tokenized gold backed by physical reserves. *sponsored by AuCan Gold Inc.",
+      description: t.portfolio?.digitDesc || "Dig It - a viral Web3 mobile tap game where players dig for Nuggets tokens that can be redeemed for real, tokenized gold backed by physical reserves. *sponsored by AuCan Gold Inc.",
       logo: digitLogo,
       website: "https://t.me/DigItGoldGame",
       categories: ["gaming"],
@@ -158,7 +162,7 @@ const Portfolio = () => {
     {
       id: 15,
       name: "Hash Cats",
-      description: "Hash Cats is a vibrant TMA game, created by an innovative gaming studio developing blockchain-powered gaming experiences with a few more games in the pipeline.",
+      description: t.portfolio?.hashcatsDesc || "Hash Cats is a vibrant TMA game, created by an innovative gaming studio developing blockchain-powered gaming experiences with a few more games in the pipeline.",
       logo: hashcatsLogo,
       website: "https://hashcats.net",
       categories: ["gaming"],
@@ -166,7 +170,7 @@ const Portfolio = () => {
     {
       id: 16,
       name: "TON.dev",
-      description: "TON.dev accelerates and simplifies development on the TON blockchain ecosystem by providing turnkey project development, Solidity migration, smart contract auditing, SDKs, and continuous support to developers and partners.",
+      description: t.portfolio?.tondevDesc || "TON.dev accelerates and simplifies development on the TON blockchain ecosystem by providing turnkey project development, Solidity migration, smart contract auditing, SDKs, and continuous support to developers and partners.",
       logo: tondevLogo,
       website: "https://ton.dev",
       categories: ["web3"],
@@ -174,7 +178,7 @@ const Portfolio = () => {
     {
       id: 17,
       name: "Mooli",
-      description: "Mooli helps you discover new opportunities for managing crypto assets. Customize and track all your crypto in one handy place with easy and secure portfolio management.",
+      description: t.portfolio?.mooliDesc || "Mooli helps you discover new opportunities for managing crypto assets. Customize and track all your crypto in one handy place with easy and secure portfolio management.",
       logo: mooliLogo,
       website: "https://mooli.app/#start",
       categories: ["web3"],
@@ -201,10 +205,10 @@ const Portfolio = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center space-y-6 animate-fade-up">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground">
-              Our Portfolio
+              {t.portfolio?.title || "Our Portfolio"}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              We partner with exceptional founders building category-defining companies across AI, Web3, Gaming, and other emerging technologies.
+              {t.portfolio?.description || "We partner with exceptional founders building category-defining companies across AI, Web3, Gaming, and other emerging technologies."}
             </p>
           </div>
         </div>
@@ -273,7 +277,7 @@ const Portfolio = () => {
           ) : (
             <div className="text-center py-16">
               <p className="text-muted-foreground">
-                Portfolio companies will be added soon. Check back for updates!
+                {t.portfolio?.noCompanies || "Portfolio companies will be added soon. Check back for updates!"}
               </p>
             </div>
           )}
@@ -285,25 +289,25 @@ const Portfolio = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-primary-foreground mb-4">
-              Portfolio Performance
+              {t.portfolio?.performanceTitle || "Portfolio Performance"}
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
               <div className="text-3xl font-bold text-primary-foreground mb-2">2018</div>
-              <div className="text-primary-foreground/70 text-sm">First Investment</div>
+              <div className="text-primary-foreground/70 text-sm">{t.portfolio?.firstInvestment || "First Investment"}</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-primary-foreground mb-2">17</div>
-              <div className="text-primary-foreground/70 text-sm">Portfolio Companies</div>
+              <div className="text-primary-foreground/70 text-sm">{t.portfolio?.portfolioCompanies || "Portfolio Companies"}</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-primary-foreground mb-2">5</div>
-              <div className="text-primary-foreground/70 text-sm">Exits</div>
+              <div className="text-primary-foreground/70 text-sm">{t.portfolio?.exits || "Exits"}</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-primary-foreground mb-2">2</div>
-              <div className="text-primary-foreground/70 text-sm">Agent-first Portfolio Companies</div>
+              <div className="text-primary-foreground/70 text-sm">{t.portfolio?.agentFirstCompanies || "Agent-first Portfolio Companies"}</div>
             </div>
           </div>
         </div>
