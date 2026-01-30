@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getTranslation } from "@/i18n/translations";
+import ngrndLogo from "@/assets/ngrnd-logo.jpeg";
 import antixLogo from "@/assets/antix-logo.jpg";
 import literoLogo from "@/assets/litero-logo.jpg";
 import lovonLogo from "@/assets/lovon-logo.jpg";
@@ -47,6 +48,14 @@ const Portfolio = () => {
 
   // All portfolio companies with categories
   const allCompanies = [
+    {
+      id: 18,
+      name: "nGRND",
+      description: t.portfolio?.ngrndDesc || "nGRND Inc together with their VARA regulated Issuer Tokinvest of nGRND Gold Token monetise verified known in-ground, in-situ mineral gold into Real World Assets (RWAs) that integrate the value and additional monetisation of ESG and climate smart programmes.",
+      logo: ngrndLogo,
+      website: "https://ngrnd.com",
+      categories: ["web3"],
+    },
     {
       id: 1,
       name: "Antix",
@@ -298,7 +307,7 @@ const Portfolio = () => {
               <div className="text-primary-foreground/70 text-sm">{t.portfolio?.firstInvestment || "First Investment"}</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-primary-foreground mb-2">17</div>
+            <div className="text-3xl font-bold text-primary-foreground mb-2">18</div>
               <div className="text-primary-foreground/70 text-sm">{t.portfolio?.portfolioCompanies || "Portfolio Companies"}</div>
             </div>
             <div className="text-center">
