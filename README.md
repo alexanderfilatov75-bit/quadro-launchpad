@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+# Quadro VC
 
-## Project info
+Корпоративный сайт-визитка [Quadro VC](https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9) — AI-first венчурного фонда. SPA с разделами Home / About / Portfolio / Team / Contact, поддержкой 10 языков (en, es, fr, de, it, pt, zh, ar, ru, th) и переключателем языка в навигации.
 
-**URL**: https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9
+Сайт ведётся в [Lovable.dev](https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9) — правки из Lovable автоматически коммитятся в этот репозиторий. Локальные правки через IDE тоже отображаются в Lovable.
 
-## How can I edit this code?
+## Tech Stack
 
-There are several ways of editing your application.
+- **Vite 5** + React 18 + TypeScript
+- **shadcn/ui** (Radix Primitives) + Tailwind CSS 3 (HSL-токены через CSS-переменные, `tailwindcss-animate`)
+- **React Router** v6 для навигации
+- **i18n** — собственный `LanguageContext` + словарь `src/i18n/translations.ts` (10 языков)
+- `@tanstack/react-query` для будущих запросов к бэкенду
+- `react-hook-form` + `zod` для форм
+- ESLint flat config (`typescript-eslint`, `react-hooks`, `react-refresh`)
 
-**Use Lovable**
+Более подробное описание архитектуры и правил — в [CLAUDE.md](./CLAUDE.md).
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9) and start prompting.
+## Как запустить локально
 
-Changes made via Lovable will be committed automatically to this repo.
+Требуется **Node.js ≥ 20** (рекомендуется через [nvm](https://github.com/nvm-sh/nvm)). Подойдёт `npm` или `bun` — в репозитории лежат оба lock-файла.
 
-**Use your preferred IDE**
+```bash
+# Клонировать репозиторий
+git clone https://github.com/alexanderfilatov75-bit/quadro-launchpad.git
+cd quadro-launchpad
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+# Установить зависимости
+npm install
+# или
+bun install
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Запустить dev-сервер (http://localhost:8080)
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Доступные скрипты
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Команда | Назначение |
+|---|---|
+| `npm run dev` | Vite dev-сервер с hot-reload (порт 8080) |
+| `npm run build` | Production-сборка в `dist/` |
+| `npm run build:dev` | Сборка в development-режиме |
+| `npm run preview` | Локальный предпросмотр собранного бандла |
+| `npm run lint` | ESLint по всему проекту |
 
-**Use GitHub Codespaces**
+### Структура
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+├── pages/         # Index, About, Portfolio, Team, Contact, NotFound
+├── components/    # Navigation, Footer, LanguageSelector + ui/ (shadcn)
+├── contexts/      # LanguageContext (провайдер языка)
+├── i18n/          # translations.ts — словари на 10 языков
+├── hooks/         # пользовательские хуки
+├── lib/           # утилиты (cn)
+└── assets/        # лого портфельных компаний
+```
 
-## What technologies are used for this project?
+## Деплой
 
-This project is built with:
+- Через Lovable: открыть [проект](https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9) → Share → Publish.
+- Custom-домен: Project Settings → Domains → Connect Domain ([гайд](https://docs.lovable.dev/tips-tricks/custom-domain)).
+- Любая статика-платформа (Vercel / Netlify / Cloudflare Pages) — собрать `npm run build` и задеплоить `dist/`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Об авторе
 
-## How can I deploy this project?
+**[заполни сам]** — впишите сюда:
 
-Simply open [Lovable](https://lovable.dev/projects/c3a29844-4fa8-4996-b200-6bfb2f42b8e9) and click on Share -> Publish.
+- Имя и должность владельца / основной контакт (например, *Alexander Filatov, Managing Partner, Quadro VC*).
+- Контактный email (по умолчанию команда использует `alex@quadro.vc`).
+- Ссылки на профили: LinkedIn, Telegram, X / Twitter, личный сайт.
+- Короткая bio в 1–2 предложения (например: *Quadro VC — AI-first венчурный фонд ранних стадий с фокусом на B2B SaaS, AI-инфраструктуру и industrial tech*).
 
-## Can I connect a custom domain to my Lovable project?
+Шаблон:
 
-Yes, you can!
+```md
+## Об авторе
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+**Alexander Filatov** — Managing Partner, Quadro VC.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- Email: alex@quadro.vc
+- LinkedIn: https://linkedin.com/in/...
+- Telegram: @...
+```
+
+## Лицензия
+
+**[заполни сам]** — укажите лицензию (MIT / Apache-2.0 / All Rights Reserved) или удалите секцию.
