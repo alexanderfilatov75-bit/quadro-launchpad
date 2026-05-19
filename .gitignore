@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment / secrets — НИКОГДА не коммитить
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
